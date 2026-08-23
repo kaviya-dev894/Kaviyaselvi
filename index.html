@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Online Resume Builder</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#eef2f7;
+}
+
+header{
+    background:#4b0082;
+    color:white;
+    text-align:center;
+    padding:25px 10px;
+}
+
+.container{
+    width:92%;
+    max-width:900px;
+    margin:20px auto;
+}
+
+.box{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:12px;
+    box-shadow:0 3px 10px #ccc;
+}
+
+h2{
+    color:#4b0082;
+}
+
+label{
+    display:block;
+    margin-top:12px;
+    font-weight:bold;
+}
+
+input,textarea{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #aaa;
+    border-radius:6px;
+    box-sizing:border-box;
+}
+
+textarea{
+    height:80px;
+}
+
+button{
+    background:#4b0082;
+    color:white;
+    border:0;
+    padding:10px 15px;
+    margin-top:12px;
+    border-radius:6px;
+}
+
+.remove{
+    background:red;
+}
+
+.reset{
+    background:#555;
+}
+
+#resume{
+    border:2px solid #ddd;
+    padding:20px;
+}
+
+.resumeHeader{
+    text-align:center;
+    background:#eee0ff;
+    padding:20px;
+}
+
+.section{
+    margin-top:20px;
+}
+
+.section h3{
+    color:#0077b6;
+    border-bottom:2px solid #0077b6;
+    padding-bottom:5px;
+}
+
+.item{
+    background:#f5f5f5;
+    padding:10px;
+    margin-top:10px;
+}
+
+pre{
+    background:#222;
+    color:#00ff88;
+    padding:15px;
+    overflow:auto;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>Online Resume Builder</h1>
+
+<p>
+Create Your Professional Resume
+</p>
+
+</header>
+
+
+<div class="container">
+
+
+<!-- PERSONAL DETAILS -->
+
+<div class="box">
+
+<h2>Personal Details</h2>
+
+<label>Full Name</label>
+
+<input
+type="text"
+id="name"
+placeholder="Enter your name"
+>
+
+
+<label>Email</label>
+
+<input
+type="email"
+id="email"
+placeholder="Enter your email"
+>
+
+
+<label>Phone</label>
+
+<input
+type="text"
+id="phone"
+placeholder="Enter phone number"
+>
+
+
+<label>Address</label>
+
+<textarea
+id="address"
+placeholder="Enter address">
+</textarea>
+
+
+<label>Career Objective</label>
+
+<textarea
+id="objective"
+placeholder="Enter career objective">
+</textarea>
+
+</div>
+
+
+<!-- PROFESSIONAL DETAILS -->
+
+<div class="box">
+
+<h2>Professional Details</h2>
+
+<label>Job Role</label>
+
+<input
+type="text"
+id="job"
+placeholder="Example: Web Developer"
+>
+
+
+<label>Experience</label>
+
+<textarea
+id="experience"
+placeholder="Enter experience">
+</textarea>
+
+
+<label>Projects</label>
+
+<textarea
+id="projects"
+placeholder="Enter projects">
+</textarea>
+
+</div>
+
+
+<!-- EDUCATION -->
+
+<div class="box">
+
+<h2>Educational Qualification</h2>
+
+<div id="education">
+
+<div class="item educationItem">
+
+<input
+class="degree"
+type="text"
+placeholder="Degree / Course"
+>
+
+<br><br>
+
+<input
+class="college"
+type="text"
+placeholder="College / School"
+>
+
+<br><br>
+
+<input
+class="year"
+type="text"
+placeholder="Year"
+>
+
+<br>
+
+<button
+class="remove"
+onclick="removeEducation(this)">
+Remove
+</button>
+
+</div>
+
+</div>
+
+
+<button onclick="addEducation()">
++ Add Education
+</button>
+
+</div>
+
+
+<!-- SKILLS -->
+
+<div class="box">
+
+<h2>Technical Skills</h2>
+
+<div id="skills">
+
+<div class="item skillItem">
+
+<input
+class="skill"
+type="text"
+placeholder="Enter skill"
+>
+
+<button
+class="remove"
+onclick="removeSkill(this)">
+Remove
+</button>
+
+</div>
+
+</div>
+
+
+<button onclick="addSkill()">
++ Add Skill
+</button>
+
+</div>
+
+
+<!-- ACTIONS -->
+
+<div class="box">
+
+<h2>Actions</h2>
+
+<button onclick="generateResume()">
+Generate Resume
+</button>
+
+<button
+class="reset"
+onclick="resetResume()">
+Reset / Clear
+</button>
+
+<button onclick="showJSON()">
+Show JSON
+</button>
+
+</div>
+
+
+<!-- PREVIEW -->
+
+<div class="box">
+
+<h2>Live Resume Preview</h2>
+
+<div id="resume">
+
+<div class="resumeHeader">
+
+<h1 id="rName">
+Your Name
+</h1>
+
+<p id="rContact">
+Email | Phone
+</p>
+
+<p id="rAddress">
+Address
+</p>
+
+</div>
+
+
+<div class="section">
+
+<h3>Career Objective</h3>
+
+<p id="rObjective">
+Your career objective will appear here.
+</p>
+
+</div>
+
+
+<div class="section">
+
+<h3>Professional Details</h3>
+
+<p>
+<b>Job Role:</b>
+<span id="rJob"></span>
+</p>
+
+<p>
+<b>Experience:</b>
+<span id="rExperience"></span>
+</p>
+
+<p>
+<b>Projects:</b>
+<span id="rProjects"></span>
+</p>
+
+</div>
+
+
+<div class="section">
+
+<h3>Education</h3>
+
+<div id="rEducation"></div>
+
+</div>
+
+
+<div class="section">
+
+<h3>Skills</h3>
+
+<ul id="rSkills"></ul>
+
+</div>
+
+</div>
+
+
+<h2>JSON Data</h2>
+
+<pre id="jsonData">
+JSON data will appear here
+</pre>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+
+function addEducation(){
+
+let div=document.createElement("div");
+
+div.className="item educationItem";
+
+div.innerHTML=`
+
+<input
+class="degree"
+type="text"
+placeholder="Degree / Course"
+>
+
+<br><br>
+
+<input
+class="college"
+type="text"
+placeholder="College / School"
+>
+
+<br><br>
+
+<input
+class="year"
+type="text"
+placeholder="Year"
+>
+
+<br>
+
+<button
+class="remove"
+onclick="removeEducation(this)">
+Remove
+</button>
+
+`;
+
+document
+.getElementById("education")
+.appendChild(div);
+
+}
+
+
+function removeEducation(button){
+
+button.parentElement.remove();
+
+}
+
+
+function addSkill(){
+
+let div=document.createElement("div");
+
+div.className="item skillItem";
+
+div.innerHTML=`
+
+<input
+class="skill"
+type="text"
+placeholder="Enter skill"
+>
+
+<button
+class="remove"
+onclick="removeSkill(this)">
+Remove
+</button>
+
+`;
+
+document
+.getElementById("skills")
+.appendChild(div);
+
+}
+
+
+function removeSkill(button){
+
+button.parentElement.remove();
+
+}
+
+
+function generateResume(){
+
+let name=document.getElementById("name").value;
+
+let email=document.getElementById("email").value;
+
+let phone=document.getElementById("phone").value;
+
+let address=document.getElementById("address").value;
+
+let objective=document.getElementById("objective").value;
+
+let job=document.getElementById("job").value;
+
+let experience=document.getElementById("experience").value;
+
+let projects=document.getElementById("projects").value;
+
+
+document.getElementById("rName").innerText=
+name || "Your Name";
+
+document.getElementById("rContact").innerText=
+(email || "Email")+" | "+(phone || "Phone");
+
+document.getElementById("rAddress").innerText=
+address || "Address";
+
+document.getElementById("rObjective").innerText=
+objective || "Your career objective will appear here.";
+
+document.getElementById("rJob").innerText=job;
+
+document.getElementById("rExperience").innerText=experience;
+
+document.getElementById("rProjects").innerText=projects;
+
+
+let education="";
+
+document.querySelectorAll(".educationItem")
+.forEach(function(item){
+
+let degree=item.querySelector(".degree").value;
+
+let college=item.querySelector(".college").value;
+
+let year=item.querySelector(".year").value;
+
+if(degree || college || year){
+
+education+=`
+
+<div class="item">
+
+<b>${degree}</b>
+
+<br>
+
+${college}
+
+<br>
+
+${year}
+
+</div>
+
+`;
+
+}
+
+});
+
+document.getElementById("rEducation")
+.innerHTML=education;
+
+
+let skills="";
+
+document.querySelectorAll(".skill")
+.forEach(function(input){
+
+if(input.value.trim()!=""){
+
+skills+=`<li>${input.value}</li>`;
+
+}
+
+});
+
+document.getElementById("rSkills")
+.innerHTML=skills;
+
+
+let data={
+
+name:name,
+
+email:email,
+
+phone:phone,
+
+address:address,
+
+objective:objective,
+
+job:job,
+
+experience:experience,
+
+projects:projects,
+
+skills:[]
+
+};
+
+
+document.querySelectorAll(".skill")
+.forEach(function(input){
+
+if(input.value.trim()!=""){
+
+data.skills.push(input.value);
+
+}
+
+});
+
+
+document.getElementById("jsonData")
+.innerText=
+JSON.stringify(data,null,4);
+
+}
+
+
+function showJSON(){
+
+alert("JSON data is shown below the resume.");
+
+}
+
+
+function resetResume(){
+
+location.reload();
+
+}
+
+</script>
+
+
+</body>
+</html>
